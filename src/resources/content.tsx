@@ -2,30 +2,27 @@ import { About, BackToTop, Blog, Gallery, Home, Newsletter, Person, Social, Work
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
-  firstName: "Selene",
-  lastName: "Yu",
-  name: `Selene Yu`,
-  role: "Design Engineer",
+  firstName: "Vishal",
+  lastName: "Singh",
+  name: "Vishal Singh",
+  role: "Product Designer & Product Builder",
   avatar: "/images/avatar.jpg",
-  email: "example@gmail.com",
-  location: "Asia/Jakarta", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-  languages: ["English", "Bahasa"], // optional: Leave the array empty if you don't want to display languages
-  locale: "en", // BCP 47 language tag for the HTML lang attribute, e.g., 'en', 'ja', 'zh-TW'
+  email: "vvishal5297@gmail.com",
+  location: "Asia/Kolkata",
+  languages: ["English", "Hindi"],
+  locale: "en",
 };
 
 const newsletter: Newsletter = {
-  display: true,
+  display: false,
   title: <>Subscribe to {person.firstName}'s Newsletter</>,
-  description: <>My weekly newsletter about creativity and engineering</>,
+  description: <>Notes on product design, UI/UX systems, and rapid prototyping</>,
 };
 
-// The floating button that scrolls back up (features.backToTop in once-ui.config.ts)
 const backToTop: BackToTop = {
   label: "Back to top",
 };
 
-// Labels of the ⌘K command palette (features.search in once-ui.config.ts). Pages, posts and
-// projects use their own labels and titles.
 const search: Search = {
   label: "Search",
   sections: {
@@ -42,31 +39,22 @@ const search: Search = {
 };
 
 const social: Social = [
-  // Links are automatically displayed.
-  // Import new icons in /once-ui/icons.ts
-  // Set essentials: true for links you want to show on the about page
+  {
+    name: "Resume / CV",
+    icon: "document",
+    link: "/Vishal_Singh_CV.pdf",
+    essential: true,
+  },
   {
     name: "GitHub",
     icon: "github",
-    link: "https://github.com/once-ui-system",
+    link: "https://github.com/letentvish",
     essential: true,
   },
   {
     name: "LinkedIn",
     icon: "linkedin",
-    link: "https://www.linkedin.com/company/once-ui/",
-    essential: true,
-  },
-  {
-    name: "Instagram",
-    icon: "instagram",
-    link: "https://www.instagram.com/once_ui/",
-    essential: false,
-  },
-  {
-    name: "Threads",
-    icon: "threads",
-    link: "https://www.threads.com/@once_ui",
+    link: "https://www.linkedin.com/in/visualux",
     essential: true,
   },
   {
@@ -78,8 +66,7 @@ const social: Social = [
 ];
 
 const footer: Footer = {
-  variant: "minimal", // minimal | columns
-  // The columns footer lists your enabled pages and social links. These apply to it only:
+  variant: "minimal",
   localTime: true,
   pages: { display: true, title: "Pages" },
   connect: { display: true, title: "Connect" },
@@ -90,46 +77,44 @@ const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
   label: "Home",
-  title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Building bridges between design and code</>,
+  title: `${person.name} — Portfolio`,
+  description: `Portfolio of ${person.name}, ${person.role}`,
+  headline: <>Taking products from problem statement to live application</>,
   featured: {
     display: true,
     title: (
       <Row gap="12" vertical="center">
-        <strong className="ml-4">Once UI</strong>{" "}
+        <strong className="ml-4">AstroDash</strong>{" "}
         <Line background="brand-alpha-strong" vert height="20" />
         <Text marginRight="4" onBackground="brand-medium">
-          Featured work
+          Featured case study
         </Text>
       </Row>
     ),
-    href: "/work/building-once-ui-a-customizable-design-system",
+    href: "/work/astrodash-vedic-life-navigation",
   },
   subline: (
     <>
-      I'm {person.firstName}, a {person.role.toLowerCase()} at{" "}
-      <Text as="span" className="font-xl" weight="strong">
-        ONCE UI
-      </Text>
-      , where I craft intuitive user experiences. After hours, I build my own projects.
+      I'm {person.firstName}, a Product Designer &amp; Product Builder. I design agentic
+      applications and take products from a single problem statement and solution all the way to
+      live, working applications.
     </>
   ),
-  availability: "Open to new projects",
+  availability: "Open to Product Design & UI/UX roles",
   ticker: [
     "Design systems",
     "Interface design",
     "Prototyping",
     "Front-end engineering",
     "Motion",
-    "Developer experience",
+    "Agentic frameworks",
+    "Decision frameworks",
   ],
   contact: {
-    title: "Have a project in mind?",
-    description: "I'm open to new collaborations. Say hi and tell me what you're building.",
-    links: ["Email", "LinkedIn", "GitHub"],
+    title: "Have a project or role in mind?",
+    description: "I'm open to product design, UI/UX, and rapid prototyping collaborations.",
+    links: ["Email", "LinkedIn", "Resume / CV"],
   },
-  // Headings of the gallery and featured posts sections
   galleryMarquee: {
     title: "Gallery",
     linkLabel: "All photos",
@@ -144,7 +129,7 @@ const about: About = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  description: `Meet ${person.name}, ${person.role} based in India`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -153,7 +138,7 @@ const about: About = {
     display: true,
   },
   calendar: {
-    display: true,
+    display: false,
     link: "https://cal.com",
   },
   intro: {
@@ -161,124 +146,189 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        {person.firstName} is a {person.location.split("/")[1]?.replace("_", " ")}-based{" "}
-        {person.role.toLowerCase()} with a passion for transforming complex challenges into simple,
-        elegant design solutions. Their work spans digital interfaces, interactive experiences, and
-        the convergence of design and technology.
+        Maths (Hons) graduate and self-taught designer with 4+ years in UI/UX and 1+ year designing
+        agentic applications. I design the human side of AI: what people put in, what they get back,
+        and the flow between. I take products from a single problem statement and solution to live,
+        working applications.
       </>
     ),
   },
   work: {
-    display: true, // set to false to hide this section
+    display: true,
     title: "Work Experience",
     experiences: [
       {
-        company: "FLY",
-        timeframe: "2022 - Present",
-        role: "Senior Design Engineer",
+        company: "MultipliersKraft",
+        timeframe: "Jan 2026 - Present",
+        role: "Product Designer",
         achievements: [
           <>
-            Redesigned the UI/UX for the FLY platform, resulting in a 20% increase in user
-            engagement and 30% faster load times.
+            Collaborated directly with the founder as sole product designer to turn initial product
+            vision into production-ready software experiences.
           </>,
           <>
-            Spearheaded the integration of AI tools into design workflows, enabling designers to
-            iterate 50% faster.
+            Conducted end-to-end user research, mapped multi-role user flows, and designed complex
+            interaction architectures for multi-tenant SaaS tools.
+          </>,
+          <>
+            Built high-fidelity interactive prototypes in Next.js, TypeScript, and Tailwind CSS,
+            eliminating handoff ambiguity and accelerating release velocity.
+          </>,
+        ],
+        images: [],
+      },
+      {
+        company: "Independent",
+        timeframe: "2024 - Present",
+        role: "UI/UX Designer & Rapid Prototyper",
+        achievements: [
+          <>
+            Designed and prototyped 4 end-to-end AI-powered products, from wireframes and design
+            tokens to live, testable web applications.
+          </>,
+          <>
+            Focused on human-centered AI UX: transparent recommendation cards, progressive
+            disclosure, and clear decision-making interfaces.
+          </>,
+          <>
+            Created modular component libraries and responsive layouts across desktop and mobile
+            viewports.
           </>,
         ],
         images: [
-          // optional: leave the array empty if you don't want to display images
           {
-            src: "/images/projects/project-01/cover-01.jpg",
-            alt: "Once UI Project",
+            src: "/images/projects/astrodash/02-dashboard.png",
+            alt: "AstroDash Dashboard UI",
+            width: 16,
+            height: 9,
+          },
+          {
+            src: "/images/projects/watchmatch/watchmatch-ai-scout.jpg",
+            alt: "WatchMatch AI Scout Interface",
             width: 16,
             height: 9,
           },
         ],
       },
-      {
-        company: "Creativ3",
-        timeframe: "2018 - 2022",
-        role: "Lead Designer",
-        achievements: [
-          <>
-            Developed a design system that unified the brand across multiple platforms, improving
-            design consistency by 40%.
-          </>,
-          <>
-            Led a cross-functional team to launch a new product line, contributing to a 15% increase
-            in overall company revenue.
-          </>,
-        ],
-        images: [],
-      },
     ],
   },
   studies: {
-    display: true, // set to false to hide this section
-    title: "Studies",
+    display: true,
+    title: "Education",
     institutions: [
       {
-        name: "University of Jakarta",
-        description: <>Studied software engineering.</>,
-      },
-      {
-        name: "Build the Future",
-        description: <>Studied online marketing and personal branding.</>,
+        name: "Bachelor of Science (B.Sc. Hons) in Mathematics",
+        description: (
+          <>
+            Grounded in quantitative logic, analytical problem-solving, and structured systems
+            thinking.
+          </>
+        ),
       },
     ],
   },
   technical: {
-    display: true, // set to false to hide this section
-    title: "Technical skills",
+    display: true,
+    title: "Core Skills",
     skills: [
       {
-        title: "Figma",
-        description: <>Able to prototype in Figma with Once UI with unnatural speed.</>,
+        title: "UI/UX Design & Design Systems",
+        description: (
+          <>
+            0-to-1 product strategy, user journey mapping, information architecture, Figma design
+            tokens, and high-fidelity visual systems.
+          </>
+        ),
         tags: [
           {
             name: "Figma",
             icon: "figma",
           },
         ],
-        // optional: leave the array empty if you don't want to display images
         images: [
           {
-            src: "/images/projects/project-01/cover-02.jpg",
-            alt: "Project image",
+            src: "/images/projects/watchmatch/watchmatch-taste-passport.jpg",
+            alt: "WatchMatch CineTaste Passport UI",
             width: 16,
             height: 9,
           },
           {
-            src: "/images/projects/project-01/cover-03.jpg",
-            alt: "Project image",
+            src: "/images/projects/shaktivibe/home.png",
+            alt: "ShaktiVibe Wellness Dashboard",
             width: 16,
             height: 9,
           },
         ],
       },
       {
-        title: "Next.js",
-        description: <>Building next gen apps with Next.js + Once UI + Supabase.</>,
+        title: "Rapid Prototyping & 2D Animation",
+        description: (
+          <>
+            Translating design concepts directly into interactive prototypes and fluid 2D motion
+            sequences with Figma, Framer Motion, Next.js, and TypeScript.
+          </>
+        ),
         tags: [
-          {
-            name: "JavaScript",
-            icon: "javascript",
-          },
           {
             name: "Next.js",
             icon: "nextjs",
           },
           {
-            name: "Supabase",
-            icon: "supabase",
+            name: "TypeScript",
+            icon: "javascript",
           },
         ],
-        // optional: leave the array empty if you don't want to display images
         images: [
           {
-            src: "/images/projects/project-01/cover-04.jpg",
-            alt: "Project image",
+            src: "/images/projects/astrodash/08-insights.png",
+            alt: "AstroDash Insights Interface",
+            width: 16,
+            height: 9,
+          },
+        ],
+      },
+      {
+        title: "Agentic UX & AI Workflows",
+        description: (
+          <>
+            Where the agent acts, where the human decides, and what the interface shows in between:
+            agent topology, human-in-the-loop flows, failure states, and trust patterns.
+          </>
+        ),
+        tags: [
+          {
+            name: "Agentic UX",
+            icon: "sparkle",
+          },
+        ],
+        images: [
+          {
+            src: "/images/projects/watchmatch/watchmatch-ai-scout.jpg",
+            alt: "WatchMatch AI Scout Interface",
+            width: 16,
+            height: 9,
+          },
+        ],
+      },
+      {
+        title: "Frameworks & Decision Models",
+        description: (
+          <>
+            Turning vague questions into structured models with dimensions, weights, and rules a
+            system can compute and explain clearly: psychometric frameworks, scoring models, and
+            explainability.
+          </>
+        ),
+        tags: [
+          {
+            name: "Decision Models",
+            icon: "grid",
+          },
+        ],
+        images: [
+          {
+            src: "/images/projects/potentialpath/dashboard.jpg",
+            alt: "PotentialPath Decision Framework",
             width: 16,
             height: 9,
           },
@@ -291,20 +341,15 @@ const about: About = {
 const blog: Blog = {
   path: "/blog",
   label: "Blog",
-  title: "Writing about design and tech...",
-  description: `Read what ${person.name} has been up to recently`,
-  // Create new blog posts by adding a new .mdx file to app/blog/posts
-  // All posts will be listed on the /blog route
-  // Contents list above posts and projects on phones (features.mobileToc)
+  title: "Writing about design and prototyping...",
+  description: `Read what ${person.name} has been designing recently`,
   mobileToc: {
     title: "On this page",
   },
-  // The offer to jump back into a post or project (features.resumeReading)
   resumeReading: {
     prompt: "Pick up where you left off?",
     action: "Continue",
   },
-  // The toolbar for sharing a selected passage of a post or project (features.quoteShare)
   quoteShare: {
     toolbar: "Share quote",
     shareOn: (platform) => `Share quote on ${platform}`,
@@ -313,27 +358,21 @@ const blog: Blog = {
     copyFailed: "Couldn't copy the quote",
     hint: "Quote selected. Press Tab to share it.",
   },
-  // Topic chips above the blog listing (features.tagFilter)
   tagFilter: {
     all: "All",
     label: "Filter posts by topic",
     results: (count, tag) => `${count} ${count === 1 ? "post" : "posts"} about ${tag}`,
   },
-  // The line under a post's title, next to its date
   postMeta: {
     updated: "Updated",
     readingTime: (minutes) => `${minutes} min read`,
   },
-  // Read counts beside the date on posts and projects (features.viewCounts)
   viewCounts: {
     reads: (formatted, count) => `${formatted} ${count === 1 ? "read" : "reads"}`,
   },
-  // The like button on posts and projects (features.likes)
   likes: {
     label: (count, kind) => `Like this ${kind}, ${count} ${count === 1 ? "like" : "likes"}`,
   },
-  // Images in posts and projects that open in the photo viewer (features.imageZoom).
-  // The viewer's own text is in gallery.viewer.labels
   imageZoom: {
     open: (alt) => (alt ? `View larger: ${alt}` : "View image larger"),
   },
@@ -343,15 +382,11 @@ const work: Work = {
   path: "/work",
   label: "Work",
   title: `Projects – ${person.name}`,
-  description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
-  // Posts a project lists under `related`, and the card back on each post (features.relatedWriting)
+  description: `UI/UX design and rapid prototyping case studies by ${person.name}`,
   relatedWriting: {
     title: "Related writing",
     fromProject: "From the project",
   },
-  // Links to the previous and next project (features.projectNavigation)
   projectNavigation: {
     label: "More projects",
     previous: "Previous project",
@@ -363,15 +398,11 @@ const gallery: Gallery = {
   path: "/gallery",
   label: "Gallery",
   title: `Photo gallery – ${person.name}`,
-  description: `A photo collection by ${person.name}`,
-  // Shown by search engines with each photo. year is the photo's year, or the current one
+  description: `Visuals by ${person.name}`,
   copyrightNotice: (year) => `© ${year} ${person.name}`,
-  // The full-screen viewer a photo opens in. Set display: false to enlarge one photo at a time instead
   viewer: {
     display: true,
-    // ?photo=<file name> in the address bar, so a link opens that photo
     deepLink: true,
-    // false serves the original files instead of resized copies (saves Vercel image quota)
     optimizeImages: true,
     labels: {
       dialog: "Photo viewer",
@@ -384,47 +415,7 @@ const gallery: Gallery = {
       retry: "Try again",
     },
   },
-  // Images by https://lorant.one
-  // These are placeholder images, replace with your own
-  // Thumbnails keep each photo's proportions. Add orientation: "horizontal" or "vertical"
-  // to crop one to 16 / 9 or 3 / 4 instead
-  images: [
-    {
-      src: "/images/gallery/horizontal-1.jpg",
-      alt: "image",
-      // Optional: a name and year for search engines
-      title: "Mountains above the clouds",
-      year: "2024",
-    },
-    {
-      src: "/images/gallery/vertical-4.jpg",
-      alt: "image",
-    },
-    {
-      src: "/images/gallery/horizontal-3.jpg",
-      alt: "image",
-    },
-    {
-      src: "/images/gallery/vertical-1.jpg",
-      alt: "image",
-    },
-    {
-      src: "/images/gallery/vertical-2.jpg",
-      alt: "image",
-    },
-    {
-      src: "/images/gallery/horizontal-2.jpg",
-      alt: "image",
-    },
-    {
-      src: "/images/gallery/horizontal-4.jpg",
-      alt: "image",
-    },
-    {
-      src: "/images/gallery/vertical-3.jpg",
-      alt: "image",
-    },
-  ],
+  images: [],
 };
 
 export { person, social, newsletter, backToTop, home, about, blog, work, gallery, search, footer };
