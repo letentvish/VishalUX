@@ -6,7 +6,7 @@ const person: Person = {
   lastName: "Singh",
   name: "Vishal Singh",
   role: "Product Designer & Product Builder",
-  avatar: "/images/avatar.jpg",
+  avatar: "/images/avatar.png",
   email: "vvishal5297@gmail.com",
   location: "Asia/Kolkata",
   languages: ["English", "Hindi"],
