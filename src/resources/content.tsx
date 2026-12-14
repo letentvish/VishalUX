@@ -96,8 +96,8 @@ const home: Home = {
   subline: (
     <>
       I'm {person.firstName}, a Product Designer &amp; Product Builder. I design agentic
-      applications and take products from a single problem statement and solution all the way to
-      live, working applications.
+      applications that give users clear control over agent outcomes, taking products from a single
+      problem statement and solution all the way to live, working applications.
     </>
   ),
   availability: "Open to Product Design & UI/UX roles",
@@ -148,8 +148,8 @@ const about: About = {
       <>
         Maths (Hons) graduate and self-taught designer with 4+ years in UI/UX and 1+ year designing
         agentic applications. I design the human side of AI: what people put in, what they get back,
-        and the flow between. I take products from a single problem statement and solution to live,
-        working applications.
+        and the control they have over agent outcomes, taking products from a single problem
+        statement and solution to live, working applications.
       </>
     ),
   },
