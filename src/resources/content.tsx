@@ -197,8 +197,8 @@ const about: About = {
         ],
         images: [
           {
-            src: "/images/projects/astrodash/02-dashboard.png",
-            alt: "AstroDash Dashboard UI",
+            src: "/images/projects/astrodash/astrodash_app_showcase_1797236213295.jpg",
+            alt: "AstroDash App Showcase",
             width: 16,
             height: 9,
           },
@@ -280,8 +280,8 @@ const about: About = {
         ],
         images: [
           {
-            src: "/images/projects/astrodash/08-insights.png",
-            alt: "AstroDash Insights Interface",
+            src: "/images/projects/astrodash/astrodash_voice_agent_v2_1797236703053.jpg",
+            alt: "AstroDash Voice Agent UI",
             width: 16,
             height: 9,
           },
