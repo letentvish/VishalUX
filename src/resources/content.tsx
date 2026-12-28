@@ -253,8 +253,8 @@ const about: About = {
             height: 9,
           },
           {
-            src: "/images/projects/shaktivibe/home.png",
-            alt: "ShaktiVibe Wellness Dashboard",
+            src: "/images/projects/shaktivibe/shaktivibe-showcase.jpg",
+            alt: "ShaktiVibe Wellness App Showcase",
             width: 16,
             height: 9,
           },
