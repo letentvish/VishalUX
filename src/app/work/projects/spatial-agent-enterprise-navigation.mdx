@@ -1,0 +1,92 @@
+---
+title: "Spatial Agent — Voice & Intent-Driven Navigation UX for Enterprise SaaS"
+publishedAt: "2027-01-01"
+draft: false
+summary: "NDA-sanitized architectural case study: designing and engineering a zero-vector, voice-and-text spatial navigation agent across a 29-role, 204-screen multi-tenant enterprise SaaS platform—cutting prompt payload by ~82–90% with honest post-navigation UI verification."
+images:
+  - "/images/projects/spatial-agent/spatial-agent-showcase.png"
+  - "/images/projects/spatial-agent/spatial-agent-routing.png"
+  - "/images/projects/spatial-agent/spatial-agent-spotlight.png"
+  - "/images/projects/spatial-agent/spatial-agent-resilience.png"
+team:
+  - name: "Vishal Singh"
+    role: "Product Designer & Design Engineer"
+    avatar: "/images/avatar.png"
+    linkedIn: "https://www.linkedin.com/in/visualux"
+---
+
+> **NDA Notice:** This is a sanitized architectural case study describing my design and engineering patterns on an enterprise multi-tenant SaaS platform. All company names, internal identifiers, client records, and proprietary code have been omitted or abstracted.
+
+## Overview
+
+Modern enterprise SaaS platforms bury everyday tasks under dozens of roles and hundreds of nested routes. Adding a standard chatbot only adds *reading* on top of navigation friction—users still have to hunt for the right screen, switch roles, and click the right control.
+
+I designed and engineered **Spatial Agent**: a standalone, retractable voice-and-text navigator mounted at the application root that **switches the active workspace role, navigates live routes, highlights the exact DOM control with an interactive spotlight cutout, and verifies the screen actually changed before speaking back.**
+
+- **Scale:** **29 RBAC roles** · **204 routes/screens** · **Full workflow coverage across the entire platform** (every core & edge workflow captured, beyond the initial 8 recorded walkthroughs) · **8+ unit test suites**
+- **Role:** Product Designer & Design Engineer (UX architecture, event bus, spotlight overlay, voice/text orchestration, retrieval engine, and tests)
+- **Primary Stack:** React, TypeScript, Express, WebSockets, Web Audio API (`16 kHz` in / `24 kHz` out), Server-Sent Events, `BroadcastChannel`
+
+## The Problem
+
+1. **Navigation Collapse at Scale:** Across **29 roles and 204 routes**, users frequently ask vague questions (*"mark mismatch"*, *"approve leave"*, *"timetable"*) and hit permission walls when on the wrong role.
+2. **Slow, Hallucination-Prone RAG:** Sending the full 204-route catalog into every prompt bloated context to **~25k chars (~6.2k tokens, ~4.5s latency)**—while naive vector RAG added infrastructure cost, stale indexes, and occasional invented URLs.
+3. **Brittle UI Automation & Dishonest Agents:** Traditional copilot overlays tie prompts to fragile CSS selectors, block the underlying UI, and say *"I've opened that page"* even when navigation silently fails or gets redirected.
+
+## Five Core Architectural Decisions
+
+### 1. Zero-Vector Deterministic Retrieval (~82–90% Smaller Context)
+
+Instead of standing up a vector database and embedding pipeline for structured route metadata, I built **three deterministic, in-memory retrieval engines** driven by a typed Route & Role Atlas:
+
+- **Tokenization & synonym expansion:** 11–23 regex synonym groups plus 18 role-alias patterns map everyday phrasing (*"reval"*, *"mark mismatch"*, *"hostel outpass"*) directly to canonical routes.
+- **Typo tolerance & role ranking:** Prefix matching plus **1-char Levenshtein edit distance** (for terms ≥ 5 characters) resolves typos offline. Authorized roles rank write/approve permissions above read-only views.
+- **Result:** Prompt payload dropped from **~25k chars (~6.2k tokens, ~4.5s)** down to **~2.5–4.5k chars (~0.4–0.9s)**—zero embeddings, zero vector drift, and **100% offline fallback** when no LLM key is present.
+
+### 2. Semantic Action Bus & Dual-Agency Spatial Spotlight
+
+Rather than allowing a model to emit CSS selectors or import page components, I decoupled agent intent from the UI through a typed **Semantic Action Bus**:
+
+- **Typed intents only:** `RUN_WALKTHROUGH`, `OPEN_ROUTE`, `SPOTLIGHT_ELEMENT`, `NAVIGATE_PUBLIC`, `SCROLL_SECTION`, `TOGGLE_THEME`, `HANDOFF_TO_COPILOT`.
+- **Two-tier safety classifier:** Separates low-risk `autonomous` actions (navigate, highlight, toggle theme) from `confirm_required` actions.
+- **Dual-Agency Spotlight Overlay:** Mounts once at the app root. It polls the mounting route (`25 × 100 ms`), smooth-scrolls over `450 ms` (respecting `prefers-reduced-motion`), re-measures `getBoundingClientRect()` on resize/scroll/interval, and draws a dimmed SVG cutout with a pulsing halo—while **keeping the real button live and clickable underneath.**
+- **Smart auto-anchoring:** On ad-hoc route jumps without a recorded walkthrough, the host automatically tags and spotlights the first visible primary button (or first card / page container).
+
+### 3. Honest Post-Navigation Verification
+
+Most AI navigators lie when redirects or permissions block a route. I closed the loop with a verification handshake:
+
+1. Server validates every tool call, assigns an **`8,000 ms` timeout**, and sends it over WebSocket.
+2. Client dispatches the semantic action, switches workspace role synchronously (preventing `/login` redirect races), and updates the hash route immediately.
+3. Client waits **`140 ms`**, reads the **actual visible route and active role label**, and sends `{ ok: true, actualRoute, actualRole }` back to the model.
+4. **Only after receiving verified state** does the agent stream its spoken confirmation.
+
+### 4. Three-Tier Resilient Voice & Text Pipeline
+
+One retractable frosted-glass UI shell (`204 × 48 px` dock when collapsed) adapts across three execution tiers:
+
+- **Tier 1 — Live Bidirectional Voice:** WebSocket streaming (`16 kHz` PCM16 mic in, `24 kHz` PCM audio queue out), instant barge-in interruption, live transcripts, and 7 native function-calling tools.
+- **Tier 2 — HTTP SSE + Neural TTS Fallback:** Streaming text with inline control-tag stripping (preventing raw JSON flicker or spoken tags), a **24-clip WAV cache**, and a **`429` cooldown circuit breaker**.
+- **Tier 3 — Fully Offline Deterministic Mode:** Ambiguity detector (12 categories, 2–4 clickable clarification choices) → recorded walkthrough matcher → typo-tolerant local route finder.
+
+### 5. Strict Privacy Boundary & Cross-Tab Continuity
+
+- **Zero PII / DB reads:** The assistant reads *only* `window.location.hash`, the visible role label, and its own structured `ConversationMemory` (`activeRole`, `activeRoute`, `activeTopic`, `pendingOptions[≤4]`). It never touches user, finance, or database records.
+- **Stateless API calls + local persistence:** LLM calls run with server-side persistence disabled; bounded client memory persists in `localStorage` (history capped at 30 messages, trimmed on send) and mirrors live across open tabs via **`BroadcastChannel`**.
+
+## Key Outcomes & Quality Bar
+
+| Metric | Outcome |
+|---|---|
+| Enterprise surface covered | **29 RBAC roles** & **204 routes** deterministically searchable |
+| Prompt context size | **~25k → ~2.5–4.5k chars** (~82–90% reduction) |
+| Estimated routing latency | **~4.5s → ~0.4–0.9s** (zero vector DB overhead) |
+| Guided workflow coverage | **Every platform workflow captured** across all 29 roles and 204 routes (not limited to just 8 recorded walkthroughs), with spoken + visual hints |
+| Offline resilience | **100% deterministic fallback** + 12-category ambiguity resolver |
+| Verification coverage | **8+ unit test suites** across routing, memory, audio & UI geometry |
+
+## Trade-Offs & What I'd Improve Next
+
+- **Single source of truth for walkthroughs:** One client-side walkthrough existed outside the server index—automating index generation directly from route and walkthrough definitions prevents silent drift.
+- **Quantitative UX telemetry:** Adding anonymized, opt-in metrics (route-jump success rate, time-to-first-task by role, clarification-chip CTR) would close the measurement loop in production.
+- **Reusable host-agnostic SDK:** Next step is packaging the Action Bus, Spotlight Overlay, and verification handshake into a standalone clean-room TypeScript SDK demo using synthetic data.
